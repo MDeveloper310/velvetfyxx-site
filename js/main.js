@@ -28,7 +28,7 @@
   // year
   d.querySelectorAll('[data-year]').forEach(function(el){el.textContent=new Date().getFullYear();});
   // reduced motion: pause autoplay video
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.setAttribute('controls','');});}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){d.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause();if(!v.classList.contains('mh__video'))v.setAttribute('controls','');});}
   // work filters
   var fb=d.querySelectorAll('.filters button');
   fb.forEach(function(b){b.addEventListener('click',function(){

@@ -171,3 +171,29 @@
  .lx-gift .mh__ctas .lx-btn,.lx-partner .mh__ctas .lx-btn{padding:0 24px;letter-spacing:.24em}
 }
 @media(max-width:420px){.lx-gift .mh__ctas .lx-btn,.lx-partner .mh__ctas .lx-btn{flex:1 1 100%}}
+
+/* v9: silent looping hero video (night fur-coat clip) */
+.mh__media--video .mh__poster,.mh__media--video .mh__video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.mh__media--video .mh__poster{animation:none;transform:none;filter:none}
+.mh__media--video .mh__video{z-index:1}
+.mh__media--video::after{z-index:2}
+@media(max-width:767px){
+ .mh__media--video{inset:0;left:0;right:0;bottom:0;width:100%;height:100%}
+ .mh__media--video::after{background:linear-gradient(180deg,rgba(5,5,5,.55) 0,rgba(5,5,5,.08) 18%,rgba(5,5,5,.12) 42%,rgba(5,5,5,.72) 64%,rgba(5,5,5,.94) 82%,#050505 100%)!important}
+}
+@media(min-width:768px){
+ .mh__media--video{top:50%;bottom:auto;left:auto;right:max(var(--gutter),calc((100% - var(--max)) / 2 + var(--gutter)));width:auto;height:min(80svh,860px);max-width:42vw;aspect-ratio:9/16;transform:translateY(-50%);margin-top:24px;border:1px solid var(--lx-line);border-radius:4px;z-index:0}
+ .mh__media--video::after{background:linear-gradient(0deg,rgba(5,5,5,.35),rgba(5,5,5,0) 22%),linear-gradient(180deg,rgba(5,5,5,.25),transparent 14%)}
+ .mh{align-items:center;justify-content:center}
+ .mh .mh__in{position:relative;z-index:1;pointer-events:none;margin-top:0;padding-top:120px;padding-bottom:80px}
+ .mh .mh__in a{pointer-events:auto}
+ .mh__name{font-size:clamp(3.2rem,8.2vw,8rem)}
+}
+@media(min-width:768px) and (max-width:1099px){
+ .mh__media--video{height:min(70svh,760px);max-width:40vw}
+ .mh__name{font-size:clamp(3rem,8.6vw,5.6rem)}
+ .mh__in .mh__tag{max-width:26ch}
+}
+@media(prefers-reduced-motion:reduce){
+ .mh__media--video .mh__video{display:none}
+}
