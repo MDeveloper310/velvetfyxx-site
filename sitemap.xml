@@ -1,10 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mariamarron.com/</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://mariamarron.com/brand-work.html</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://mariamarron.com/about.html</loc><lastmod>2026-10-31</lastmod></url>
-  <url><loc>https://mariamarron.com/work.html</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://mariamarron.com/services.html</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://mariamarron.com/contact.html</loc><lastmod>2026-11-11</lastmod></url>
-  <url><loc>https://mariamarron.com/media-kit.html</loc><lastmod>2026-11-23</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://mariamarron.com/</loc><lastmod>2026-12-19</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://mariamarron.com/assets/video/the-veranda-night-poster.jpg</video:thumbnail_loc>
+      <video:title>The Veranda — night-out film featuring Maria Marron</video:title>
+      <video:description>A night-out film by Crenshaw Visuals: lit fountains, an outdoor ice rink, holiday lights and Luxe Cinemas, ending on Maria Marron in a fur coat in front of a decorated Christmas tree.</video:description>
+      <video:content_loc>https://mariamarron.com/assets/video/the-veranda-night-720.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://mariamarron.com/assets/video/krispy-kreme-box-poster.jpg</video:thumbnail_loc>
+      <video:title>Krispy Kreme box — vertical product close-ups</video:title>
+      <video:description>A vertical close-up study of a Krispy Kreme doughnut box on a dark table, with slow pans and turns across the logo.</video:description>
+      <video:content_loc>https://mariamarron.com/assets/video/krispy-kreme-box-720.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://mariamarron.com/brand-work.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mariamarron.com/about.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mariamarron.com/work.html</loc><lastmod>2026-12-19</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://mariamarron.com/assets/video/the-veranda-night-poster.jpg</video:thumbnail_loc>
+      <video:title>The Veranda — night-out film featuring Maria Marron</video:title>
+      <video:description>A night-out film by Crenshaw Visuals: lit fountains, an outdoor ice rink, holiday lights and Luxe Cinemas, ending on Maria Marron in a fur coat in front of a decorated Christmas tree.</video:description>
+      <video:content_loc>https://mariamarron.com/assets/video/the-veranda-night-720.mp4</video:content_loc>
+      <video:duration>19</video:duration>
+    </video:video>
+    <video:video>
+      <video:thumbnail_loc>https://mariamarron.com/assets/video/krispy-kreme-box-poster.jpg</video:thumbnail_loc>
+      <video:title>Krispy Kreme box — vertical product close-ups</video:title>
+      <video:description>A vertical close-up study of a Krispy Kreme doughnut box on a dark table, with slow pans and turns across the logo.</video:description>
+      <video:content_loc>https://mariamarron.com/assets/video/krispy-kreme-box-720.mp4</video:content_loc>
+      <video:duration>15</video:duration>
+    </video:video>
+  </url>
+  <url><loc>https://mariamarron.com/services.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mariamarron.com/contact.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://mariamarron.com/media-kit.html</loc><lastmod>2026-12-19</lastmod></url>
 </urlset>

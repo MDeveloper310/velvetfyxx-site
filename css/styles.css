@@ -793,3 +793,31 @@ dialog.exd[open]{animation:exdIn .45s var(--ease)}
 @media(min-width:900px) and (max-width:1199px){
   .nav__links{gap:1.15rem}
 }
+
+/* ---- Video showcase (added 2026-12-19) ---- */
+.vids{border-top:1px solid var(--line)}
+.vids__intro{max-width:60ch;color:var(--taupe);margin:-1rem 0 clamp(2rem,4vw,3rem)}
+.vids__grid{display:grid;gap:clamp(2.5rem,5vw,4rem) clamp(1.5rem,4vw,3.5rem);grid-template-columns:1fr;align-items:start}
+@media(min-width:900px){.vids__grid{grid-template-columns:minmax(0,1.55fr) minmax(0,.62fr)}.vids__grid--equal{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}}
+.vid{margin:0;min-width:0}
+.vid__frame{background:#050405;border:1px solid var(--line);overflow:hidden}
+.vid video{display:block;width:100%;height:auto;background:#050405}
+.vid--land video{aspect-ratio:16/9;object-fit:contain}
+.vid--port .vid__frame{max-width:min(100%,420px);margin-inline:auto}
+.vid--port video{aspect-ratio:9/16;object-fit:contain}
+.vid video:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+.vid__cap{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem}
+.vid__cap .label{margin:0}
+.vid__cap h3{font-size:1.35rem;margin:.35rem 0 .25rem}
+.vid__cap p{font-size:.92rem;color:var(--taupe);margin:0;max-width:60ch}
+.vid__meta{display:flex;gap:1rem;flex-wrap:wrap;align-items:baseline}
+.home .vids{background:#050505;padding:clamp(90px,11vw,160px) 0}
+.home .vids h2{font-size:clamp(2.4rem,4.4vw,4rem);margin:0}
+.home .vids .vids__intro{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:300;font-size:clamp(1.2rem,1.8vw,1.5rem);color:#d8cfc1}
+.home .vids__more{margin-top:clamp(2.5rem,5vw,4rem);text-align:center}
+
+/* ---- Accessibility refinements ---- */
+:focus-visible{outline:2px solid var(--champagne);outline-offset:4px}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--champagne);outline-offset:2px}
+.req{color:var(--champagne)}
+.form-note{font-size:.85rem;color:var(--taupe);margin:0}
