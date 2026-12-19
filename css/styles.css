@@ -821,3 +821,8 @@ dialog.exd[open]{animation:exdIn .45s var(--ease)}
 .field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:2px solid var(--champagne);outline-offset:2px}
 .req{color:var(--champagne)}
 .form-note{font-size:.85rem;color:var(--taupe);margin:0}
+
+/* ---- Single featured film layout ---- */
+.vids__grid--single{display:block}
+.vids__grid--single .vid{max-width:960px;margin-inline:auto}
+.vids__grid--single .vid__cap p{max-width:68ch}
