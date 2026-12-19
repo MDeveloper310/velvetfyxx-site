@@ -120,3 +120,23 @@
 (function(){var d=document,els=d.querySelectorAll('.rv');if(!els.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  d.documentElement.classList.add('rv-on');var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
  els.forEach(function(el){io.observe(el);});})();
+
+/* Horizontal scroll strips: accessible Previous/Next buttons + swipe hint */
+(function(){var d=document,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ d.querySelectorAll('[data-strip]').forEach(function(t,i){
+  if(!t.id)t.id='strip-'+(i+1);
+  if(t.tagName!=='OL'&&t.tagName!=='UL'){t.setAttribute('role','region');t.setAttribute('aria-label',t.dataset.strip+' — scroll horizontally');}
+  if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','0');
+  var ui=d.createElement('div');ui.className='strip-ui';
+  ui.innerHTML='<p class="strip-ui__hint" aria-hidden="true">Swipe to see more <span>→</span></p><div class="strip-ui__btns"><button type="button" class="strip-btn" data-dir="-1" aria-label="Scroll left: '+t.dataset.strip+'" aria-controls="'+t.id+'">←</button><button type="button" class="strip-btn" data-dir="1" aria-label="Scroll right: '+t.dataset.strip+'" aria-controls="'+t.id+'">→</button></div>';
+  t.parentNode.insertBefore(ui,t);
+  var prev=ui.querySelector('[data-dir="-1"]'),next=ui.querySelector('[data-dir="1"]');
+  function upd(){var max=t.scrollWidth-t.clientWidth-2;prev.setAttribute('aria-disabled',t.scrollLeft<=2?'true':'false');next.setAttribute('aria-disabled',t.scrollLeft>=max?'true':'false');ui.hidden=max<=2;}
+  function go(dir){var k=t.firstElementChild;var step=k?k.getBoundingClientRect().width+parseFloat(getComputedStyle(t).columnGap||0):t.clientWidth*0.8;t.scrollBy({left:dir*step,behavior:RM?'auto':'smooth'});}
+  prev.addEventListener('click',function(){go(-1);});next.addEventListener('click',function(){go(1);});
+  t.addEventListener('keydown',function(e){if(e.target!==t)return;if(e.key==='ArrowRight'){e.preventDefault();go(1);}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1);}});
+  t.addEventListener('scroll',function(){requestAnimationFrame(upd);},{passive:true});addEventListener('resize',upd);
+  if('MutationObserver' in window)new MutationObserver(upd).observe(t,{attributes:true,subtree:true,attributeFilter:['hidden']});
+  upd();setTimeout(upd,600);
+ });
+})();

@@ -826,3 +826,51 @@ dialog.exd[open]{animation:exdIn .45s var(--ease)}
 .vids__grid--single{display:block}
 .vids__grid--single .vid{max-width:960px;margin-inline:auto}
 .vids__grid--single .vid__cap p{max-width:68ch}
+
+/* ---- 2026-12-19: photo sizing fix + horizontal strips + stronger CTAs ---- */
+/* Root cause: width/height attributes acted as a fixed pixel height because no rule set height:auto,
+   so card/frame images rendered 1500-2667px tall and object-fit:cover sliced them sideways. */
+img,video{height:auto}
+.card img,.grid .card img,.frame img{height:auto;aspect-ratio:auto;object-fit:contain}
+.frame picture{background:transparent}
+.video-card video{height:auto;aspect-ratio:9/16;object-fit:contain;max-height:none;background:#050405}
+.bw-brand__media img,.bw-brand__media video{object-fit:contain}
+.bw-brand__media--two figure{display:flex;align-items:center;justify-content:center}
+.mh__media img,.mh__media video,.hero__media img,.hero__media video,.cine__img img{height:100%}
+
+/* Horizontal scroll-snap strips */
+.hstrip{--strip-gap:clamp(14px,2vw,28px);display:grid!important;grid-auto-flow:column;grid-template-columns:none!important;grid-auto-columns:var(--strip-w,78%);gap:var(--strip-gap)!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;align-items:start;padding:4px 2px 14px;margin-top:0;scrollbar-width:thin;scrollbar-color:rgba(200,161,90,.55) transparent;row-gap:0!important}
+.hstrip>*{grid-column:auto!important;margin-top:0!important;scroll-snap-align:start;min-width:0}
+.hstrip:focus-visible{outline:2px solid var(--champagne);outline-offset:4px}
+.hstrip--cards{--strip-w:80%}
+.hstrip--eds{--strip-w:78%}
+.hstrip--eds .ed{display:flex;flex-direction:column}
+.hstrip--bw{--strip-w:86%}
+.hstrip--bw .bw-brand{display:grid;gap:1.2rem;align-content:start}
+.hstrip--ugc{--strip-w:64%}
+.hstrip--list{--strip-w:72%}
+@media(min-width:700px){.hstrip--cards{--strip-w:42%}.hstrip--eds{--strip-w:40%}.hstrip--bw{--strip-w:46%}.hstrip--ugc{--strip-w:38%}.hstrip--list{--strip-w:40%}}
+@media(min-width:1100px){.hstrip--cards{--strip-w:calc((100% - 3*var(--strip-gap))/3.35)}.hstrip--eds{--strip-w:calc((100% - 3*var(--strip-gap))/3.35)}.hstrip--bw{--strip-w:calc((100% - 2*var(--strip-gap))/2.3)}.hstrip--ugc{--strip-w:calc((100% - 3*var(--strip-gap))/4)}.hstrip--list{--strip-w:calc((100% - 3*var(--strip-gap))/3.3)}}
+.hstrip--cards .video-card video{max-height:none}
+.strip-ui{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin:0 0 12px}
+.strip-ui__hint{margin:0;font:500 .66rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--champagne)}
+.strip-ui__hint span{display:inline-block;margin-left:.4em}
+.strip-ui__btns{display:flex;gap:8px;margin-left:auto}
+.strip-btn{width:46px;height:46px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid rgba(200,161,90,.7);background:transparent;color:var(--cream);font-size:1.15rem;line-height:1;display:inline-grid;place-items:center;cursor:pointer;transition:background .3s,color .3s,opacity .3s}
+.strip-btn:hover{background:var(--gold);color:#0b0708}
+.strip-btn:focus-visible{outline:2px solid var(--champagne);outline-offset:3px}
+.strip-btn[aria-disabled="true"]{opacity:.35;cursor:default}
+
+/* Stronger primary CTAs: solid gold, dark text (contrast > 8:1) */
+.btn:not(.btn--ghost),.btn.btn--solid,.lx-btn:not(.lx-btn--quiet){background:var(--gold,#C8A15A)!important;color:#0b0708!important;border-color:var(--gold,#C8A15A)!important;font-weight:600}
+.btn:not(.btn--ghost)::before,.lx-btn::before{display:none!important}
+.btn:not(.btn--ghost):hover,.lx-btn:not(.lx-btn--quiet):hover{background:var(--gold-hi,#F3DFA8)!important;border-color:var(--gold-hi,#F3DFA8)!important;color:#0b0708!important}
+.lx-btn:not(.lx-btn--quiet){background:#C9A86A!important;border-color:#C9A86A!important}
+.lx-btn:not(.lx-btn--quiet):hover{background:#e6cf9f!important}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin-top:clamp(1.6rem,3vw,2.4rem)}
+.cta-row--center{justify-content:center}
+.bw-brand__media--two img,.bw-brand__media--two video{height:auto;aspect-ratio:auto;object-fit:contain}
+.bw-ugc__item img{height:auto;aspect-ratio:auto;object-fit:contain}
+/* Reserve each image's natural box before lazy-loaded files arrive (no layout shift inside strips) */
+img[width][height],video[width][height]{aspect-ratio:attr(width type(<number>)) / attr(height type(<number>))}
+.mh__media img,.mh__media video,.hero__media img,.hero__media video,.cine__img img{aspect-ratio:auto}
